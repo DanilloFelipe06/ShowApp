@@ -1,0 +1,33 @@
+import { View, Text, Button, Image, ActivityIndicator, StyleSheet } from 'react-native';
+import { useImagePicker } from './hooks/useImagePicker';
+
+export default function TestUpload() {
+  const { localUri, remoteUrl, uploading, error, pick } = useImagePicker();
+
+  return (
+    <View style={styles.container}>
+      <Button title="Escolher imagem" onPress={pick} />
+
+      {localUri && (
+        <Image source={{ uri: localUri }} style={styles.preview} />
+      )}
+
+      {uploading && <ActivityIndicator size="large" color="#7C3AED" style={{ marginTop: 12 }} />}
+
+      {remoteUrl && (
+        <Text style={styles.url}>✅ URL: {remoteUrl}</Text>
+      )}
+
+      {error && (
+        <Text style={styles.error}>❌ {error}</Text>
+      )}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 20 },
+  preview: { width: 300, height: 170, borderRadius: 8, marginTop: 16 },
+  url: { marginTop: 12, color: 'green', fontSize: 12, textAlign: 'center' },
+  error: { marginTop: 12, color: 'red', fontSize: 13 },
+});
